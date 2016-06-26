@@ -103,6 +103,6 @@ Here’s the whole code in Python:
     plt.show()
 
 Here’s the result:    
-The handwritten digit is:    
-4
+>The handwritten digit is:    
+>4
 
