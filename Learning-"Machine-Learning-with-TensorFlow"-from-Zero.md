@@ -32,29 +32,29 @@ In fact, it’s a very simple equation. We can easily calculate them by hand.
 However, let’s train our first “baby” machine to solve this simple problem.
 
 ###Step 1. Find examples for TensorFlow to learn.
-//Split the data into training/testing sets
-X_train = [[0,1,2],[3,4,5]]
-y_train = [[0,4,8],[12,16,20]]
+    //Split the data into training/testing sets
+    X_train = [[0,1,2],[3,4,5]]
+    y_train = [[0,4,8],[12,16,20]]
 
 ###Step 2. Use the sample(s) to train our “baby” machine.
-//Create linear regression object
-regr = linear_model.LinearRegression()
-//Train the model using the training sets
-regr.fit(X_train, y_train)
+    //Create linear regression object
+    regr = linear_model.LinearRegression()
+    //Train the model using the training sets
+    regr.fit(X_train, y_train)
 
 ###Step 3. Let the “baby” machine to “predict” the output:
 
-X_test = [[6,7,8]]
-print regr.predict(X_test) 
+    X_test = [[6,7,8]]
+    print regr.predict(X_test) 
 
 The output is predicted by our “baby” machine:
-
+[[24. 28. 32.]]
 Success!
+
 It’s a simple example. However, it discovers the key steps of using TensorFlow for one type of machine learnings:
 Step 1. Find examples.
 Step 2. Use the examples to train our machine.
 Step 3. Use the machine to do prediction.
-
 
 
 ##Example 2. Recognize a handwritten digital
@@ -64,44 +64,44 @@ Step 2. Use the examples to train our machine.
 Step 3. Use the machine to do prediction.
 
 I have used the examples of scikit-learn, where there are handwritten digital images.
-from sklearn.datasets import load_digits
-digits = load_digits()
-Actually the digital image is digits['images'][100].It’s the test data.
+    from sklearn.datasets import load_digits
+    digits = load_digits()
+    Actually the digital image is digits['images'][100].It’s the test data.
 
 Here’s the whole code in Python:
-def recogImg(classifier,img):
- import numpy as np
- ss_test = np.reshape(img,(-1,64))
- y_pred = classifier.predict(ss_test)
- print("The  handwritten digit is:")
- print(y_pred[0])
+    def recogImg(classifier,img):
+      import numpy as np
+      ss_test = np.reshape(img,(-1,64))
+      y_pred = classifier.predict(ss_test)
+      print("The  handwritten digit is:")
+      print(y_pred[0])
 
 
-if __name__ == "__main__":
- //Step 1. find the examples
- from sklearn.datasets import load_digits
- digits = load_digits()
+    if __name__ == "__main__":
+    //Step 1. find the examples
+    from sklearn.datasets import load_digits
+    digits = load_digits()
 
- //Step 2. use the first 70 examples to train our machine
- from sklearn.cross_validation import train_test_split
- X = digits.data[0:69]
- y = digits.target[0:69]
- X_train, X_test, y_train, y_test = train_test_split(X, y)
+    //Step 2. use the first 70 examples to train our machine
+    from sklearn.cross_validation import train_test_split
+    X = digits.data[0:69]
+    y = digits.target[0:69]
+    X_train, X_test, y_train, y_test = train_test_split(X, y)
 
- from tensorflow.contrib import skflow
- n_classes = len(set(y_train))
- classifier = skflow.TensorFlowLinearClassifier(n_classes=n_classes)
- classifier.fit(X_train, y_train)
+    from tensorflow.contrib import skflow
+    n_classes = len(set(y_train))
+    classifier = skflow.TensorFlowLinearClassifier(n_classes=n_classes)
+    classifier.fit(X_train, y_train)
 
- //Step 3. Use the machine to predict the NO.101 handwritten digit:
- img = digits['images'][100]
- recogImg(classifier,img)
+    //Step 3. Use the machine to predict the NO.101 handwritten digit:
+    img = digits['images'][100]
+    recogImg(classifier,img)
 
- from matplotlib import pyplot as plt
- digits = load_digits()
- fig = plt.figure(figsize=(3, 3))
- plt.imshow(img, cmap="gray", interpolation='none')
- plt.show()
+    from matplotlib import pyplot as plt
+    digits = load_digits()
+    fig = plt.figure(figsize=(3, 3))
+    plt.imshow(img, cmap="gray", interpolation='none')
+    plt.show()
 
 Here’s the result:
 The handwritten digit is:
