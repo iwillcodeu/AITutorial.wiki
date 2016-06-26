@@ -14,7 +14,7 @@ By IWillCodeU (iwillcodeu@sina.com) on 20160612
 
 ##Example 1.  Start with a simple equation y = f(x)
 Using TensorFlow to recognize handwritten digits is to solve this problem:
-
+The sample code is here (https://github.com/iwillcodeu/AITutorial/tree/master/Equation).
 _Given a handwritten digit image: x, TensorFlow needs to figure out the value of y,    
 where y = f(x).   
 For example, when the following image is input, the output is 4._
@@ -61,7 +61,7 @@ In this example, we will use the 3 steps.
 Step 1. Find examples.
 Step 2. Use the examples to train our machine.
 Step 3. Use the machine to do prediction.
-
+The sample code is here (https://github.com/iwillcodeu/AITutorial/tree/master/DigitRecog).
 I have used the examples of scikit-learn, where there are handwritten digital images.
     from sklearn.datasets import load_digits
     digits = load_digits()
