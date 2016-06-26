@@ -1,20 +1,19 @@
-Learning "Machine Learning with TensorFlow" from Zero
-V0.1
+#Learning "Machine Learning with TensorFlow" from Zero
 By IWillCodeU
 20160612
 
-Targets of this article:
-1. understanding the basic concept of machine learning
-2. understanding the basic usage of TensorFlow
-3. to learn how to use TensorFlow to Machine learning with 2 simple examples, including recognizing handwritten digits.
+##Targets of this article:
+*1. understanding the basic concept of machine learning
+*2. understanding the basic usage of TensorFlow
+*3. to learn how to use TensorFlow to Machine learning with 2 simple examples, including recognizing handwritten digits.
 
-Prerequisite:
-1. basic understanding of Python
-2. Python program development environment (I use Python2.7 and MacOS 10.10.5)
-3. get necessary packages installed. They are: TensorFlow, Numpy, matplotlib, Scipy, PIL( or pillow in Mac)
-4. basic knowledge of machine learning and TensorFlow. 
+##Prerequisite:
+*1. basic understanding of Python
+*2. Python program development environment (I use Python2.7 and MacOS 10.10.5)
+*3. get necessary packages installed. They are: TensorFlow, Numpy, matplotlib, Scipy, PIL( or pillow in Mac)
+*4. basic knowledge of machine learning and TensorFlow. 
 
-Example 1.  Start with a simple equation y = f(x)
+##Example 1.  Start with a simple equation y = f(x)
 Using TensorFlow to recognize handwritten digits is to solve this problem:
 
 Given a handwritten digit image: x, TensorFlow needs to figure out the value of y, 
@@ -32,18 +31,18 @@ Please tell the values of y, when x = 6, 7, 8...
 In fact, it’s a very simple equation. We can easily calculate them by hand.
 However, let’s train our first “baby” machine to solve this simple problem.
 
-Step 1. Find examples for TensorFlow to learn.
-# Split the data into training/testing sets
+###Step 1. Find examples for TensorFlow to learn.
+Split the data into training/testing sets
 X_train = [[0,1,2],[3,4,5]]
 y_train = [[0,4,8],[12,16,20]]
 
-Step 2. Use the sample(s) to train our “baby” machine.
-# Create linear regression object
+###Step 2. Use the sample(s) to train our “baby” machine.
+Create linear regression object
 regr = linear_model.LinearRegression()
 # Train the model using the training sets
 regr.fit(X_train, y_train)
 
-Step 3. Let the “baby” machine to “predict” the output:
+###Step 3. Let the “baby” machine to “predict” the output:
 
 X_test = [[6,7,8]]
 print regr.predict(X_test) 
@@ -58,7 +57,7 @@ Step 3. Use the machine to do prediction.
 
 
 
-Example 2. Recognize a handwritten digital
+##Example 2. Recognize a handwritten digital
 In this example, we will use the 3 steps.
 Step 1. Find examples.
 Step 2. Use the examples to train our machine.
@@ -79,11 +78,11 @@ def recogImg(classifier,img):
 
 
 if __name__ == "__main__":
- #Step 1. find the examples
+ Step 1. find the examples
  from sklearn.datasets import load_digits
  digits = load_digits()
 
- #Step 2. use the first 70 examples to train our machine
+ Step 2. use the first 70 examples to train our machine
  from sklearn.cross_validation import train_test_split
  X = digits.data[0:69]
  y = digits.target[0:69]
@@ -94,7 +93,7 @@ if __name__ == "__main__":
  classifier = skflow.TensorFlowLinearClassifier(n_classes=n_classes)
  classifier.fit(X_train, y_train)
 
- #Step 3. Use the machine to predict the NO.101 handwritten digit:
+ Step 3. Use the machine to predict the NO.101 handwritten digit:
  img = digits['images'][100]
  recogImg(classifier,img)
 
