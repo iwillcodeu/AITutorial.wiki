@@ -14,7 +14,8 @@ By IWillCodeU (iwillcodeu@sina.com) on 20160612
 
 ##Example 1.  Start with a simple equation y = f(x)
 Using TensorFlow to recognize handwritten digits is to solve this problem:
-The sample code is here (https://github.com/iwillcodeu/AITutorial/tree/master/Equation).
+The sample code is here (https://github.com/iwillcodeu/AITutorial/tree/master/Equation).  
+
 _Given a handwritten digit image: x, TensorFlow needs to figure out the value of y,    
 where y = f(x).   
 For example, when the following image is input, the output is 4._
@@ -46,8 +47,8 @@ However, let’s train our first “baby” machine to solve this simple problem
     X_test = [[6,7,8]]
     print regr.predict(X_test) 
 
-The output is predicted by our “baby” machine:
-\[[24. 28. 32.\]]  
+The output is predicted by our “baby” machine:  
+ >[[24. 28. 32.]]  
 Success!
 
 It’s a simple example. However, it discovers the key steps of using TensorFlow for one type of machine learnings:
